@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secrets & local config (commit .env.example only)
+.env
+.env.local
+
+# Runtime data (generated on your machine — not for GitHub)
+uploads/*
+!uploads/.gitkeep
+chroma_db/*
+!chroma_db/.gitkeep
+metadata.db
+metadata.db-journal
+*.db
+*.sqlite
+*.sqlite3
+
+# Model / HF cache if stored inside project
+.cache/
+models/
+
+# IDE & OS
+.idea/
+.vscode/
+.cursor/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Optional PDF generator output (regenerate with scripts/generate_sample_pdf.py)
+# samples/api_design_guide.pdf

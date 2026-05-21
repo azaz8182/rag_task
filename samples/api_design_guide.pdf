@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792]
+/Resources << /Font << /F1 4 0 R >> >>
+/Contents 5 0 R >>endobj
+4 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
+5 0 obj<< /Length 1702 >>
+stream
+BT /F1 11 Tf 50 750 Td
+(Internal API Design Guide) Tj
+0 -14 Td () Tj
+0 -14 Td (The Internal AI Knowledge Platform exposes REST APIs for document ingestion and seman) Tj
+0 -14 Td (This guide describes authentication, upload flow, and operational constraints for ser) Tj
+0 -14 Td (All API requests require an `X-API-Key` header. Keys are scoped per team and rotated ) Tj
+0 -14 Td (Rate limiting applies at 100 requests per minute per key. Exceeded limits return HTTP) Tj
+0 -14 Td (`POST /documents` accepts PDF, TXT, MD, and PY files.) Tj
+0 -14 Td (The upload flow:) Tj
+0 -14 Td (1. Validate file extension and size) Tj
+0 -14 Td (2. Persist the raw file under `uploads/`) Tj
+0 -14 Td (3. Return `document_id` immediately with status `processing`) Tj
+0 -14 Td (4. Background worker extracts text, chunks content, generates embeddings) Tj
+0 -14 Td (5. Vectors and metadata are stored in ChromaDB; status becomes `ready`) Tj
+0 -14 Td (Clients should poll document status or retry queries after a short delay while proces) Tj
+0 -14 Td (`POST /query` accepts a natural language question and `top_k` \(default 5\).) Tj
+0 -14 Td (The service embeds the query with `all-MiniLM-L6-v2`, runs cosine similarity search i) Tj
+0 -14 Td (and returns ranked chunks with filename and document identifiers in metadata.) Tj
+0 -14 Td (Optional `document_id` filter restricts search to a single uploaded document.) Tj
+0 -14 Td (- Invalid file types return HTTP 400) Tj
+0 -14 Td (- Missing documents return HTTP 404 on delete) Tj
+0 -14 Td (- Processing failures set document status to `failed` with an error message in metada) Tj
+0 -14 Td (For ~100 developers, a single API instance with background tasks is sufficient.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+0
+%%EOF
